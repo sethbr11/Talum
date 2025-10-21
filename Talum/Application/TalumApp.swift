@@ -11,7 +11,7 @@ import SwiftUI
 struct TalumApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TopicListView()
         }
     }
 }

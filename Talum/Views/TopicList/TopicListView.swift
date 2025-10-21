@@ -1,13 +1,14 @@
 //
-//  ContentView.swift
+//  TopicListView.swift
 //  Talum
 //
 //  Created by Seth Brock on 10/7/25.
+//  The main screen showing all topics
 //
 
 import SwiftUI
 
-struct ContentView: View {
+struct TopicListView: View {
     var body: some View {
         VStack {
             Image(systemName: "globe")
@@ -20,5 +21,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    TopicListView()
 }
