@@ -15,7 +15,7 @@ struct TopicDetailView: View {
             Text(topic.englishName)
                 .font(.largeTitle)
                 .fontWeight(.bold)
-            LessonButton(content: topic.lessonPages)
+            LessonButton(name: topic.name, engName: topic.englishName, content: topic.lessonPages)
             FlashcardsButton(words: topic.vocabulary)
             QuizButton(questions: topic.quiz)
             Spacer()
@@ -27,10 +27,12 @@ struct TopicDetailView: View {
 }
 
 struct LessonButton: View {
+    let name: String
+    let engName: String
     let content: [LessonPage]
     var body: some View {
         NavigationLink {
-            LessonView(pages: content)
+            LessonView(lessonName: name, engLessonName: engName, pages: content)
         } label: {
             Text("Start Lesson")
                 .font(.headline)

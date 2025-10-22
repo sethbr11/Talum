@@ -9,60 +9,100 @@
 import SwiftUI
 
 struct LessonView: View {
+    let lessonName: String
+    let engLessonName: String
     let pages: [LessonPage]
+
     @State private var currentPage = 0
-    
+    @State private var isTranslating = false
+
     var body: some View {
         VStack {
+            let progress = Double(currentPage + 1)
+            let total = Double(pages.count)
+
+            // Progress bar and page indicator
+            VStack {
+                ProgressView(value: progress, total: total)
+                    .animation(.easeInOut, value: progress)
+                Text(isTranslating ?
+                     "Page \(currentPage + 1) of \(pages.count)" :
+                     "Síða \(currentPage + 1) af \(pages.count)"
+                )
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal)
+
+            // Pages
             TabView(selection: $currentPage) {
                 ForEach(pages.indices, id: \.self) { index in
                     let page = pages[index]
-                    VStack(alignment: .leading, spacing: 20) {
-                        Text(page.title)
-                            .font(.largeTitle)
-                            .fontWeight(.bold)
-                        
-                        ScrollView {
-                            Text(page.content)
-                                .font(.body)
+
+                    ZStack {
+                        VStack(alignment: .leading, spacing: 20) {
+                            Text(isTranslating ? page.englishTitle : page.title)
+                                .font(.largeTitle)
+                                .fontWeight(.bold)
+
+                            ScrollView {
+                                Text(isTranslating ? page.englishContent : page.content)
+                                    .font(.body)
+                            }
+                            Spacer()
+
+                            if index == pages.count - 1 {
+                                Button(action: {
+                                    print("Lesson marked as read!")
+                                }) {
+                                    Text(isTranslating ? "Mark Lesson as Completed" : "Merkja kennslustund sem lokið")
+                                        .font(.headline)
+                                        .frame(maxWidth: .infinity)
+                                        .padding()
+                                        .background(Color.blue)
+                                        .foregroundColor(.white)
+                                        .cornerRadius(10)
+                                }
+                                .padding()
+                            } else {
+                                HStack {
+                                    Spacer()
+                                    Text(isTranslating ? "Swipe to go to the next page" : "Strjúktu til að fara á næstu síðu")
+                                        .foregroundColor(.gray)
+                                    Image(systemName: "arrow.right")
+                                        .font(.title)
+                                        .foregroundColor(.gray)
+                                    Spacer()
+                                }
+                                .padding()
+                            }
                         }
-                        
-                        Spacer()
+                        .padding()
                     }
-                    .padding()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .contentShape(Rectangle()) // make the entire page tappable
+                    .animation(.easeInOut(duration: 0.2), value: isTranslating)
+                    .onLongPressGesture(pressing: { pressing in
+                        isTranslating = pressing
+                    }, perform: {})
                     .tag(index)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .automatic))
-            Button(action: {
-                // ---
-                // TODO: Add persistence logic here
-                // e.g., viewModel.markLessonAsRead(topicID)
-                // ---
-                print("Lesson marked as read!")
-            }) {
-                Text("Mark Lesson as Read")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.blue)
-                    .foregroundColor(.white)
-                    .cornerRadius(10)
-            }
-            .padding()
         }
-        .navigationTitle("Lesson")
+        .background(isTranslating ? Color(red: 1.0, green: 255/255, blue: 197/255) : Color.clear)
+        .navigationTitle(isTranslating ? engLessonName : lessonName)
         .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 #Preview {
-    let samplePages = [
-        LessonPage(title: "Page 1", content: "This is the first page of the lesson."),
-        LessonPage(title: "Page 2", content: "This is the second page, you swiped to see it.")
-    ]
-    
     return NavigationStack {
-        LessonView(pages: samplePages)
+        LessonView(
+            lessonName: LanguageDataService.instance.topics[0].name,
+            engLessonName: LanguageDataService.instance.topics[0].englishName,
+            pages: LanguageDataService.instance.topics[0].lessonPages
+        )
     }
 }
+
