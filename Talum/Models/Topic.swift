@@ -7,3 +7,15 @@
 //
 
 import Foundation
+
+import Foundation
+
+struct Topic: Identifiable {
+    var id = UUID()
+    let name: String
+    let englishName: String
+    let lessonDescription: String
+    let lessonPages: [LessonPage]
+    let vocabulary: [VocabularyItem]
+    let quiz: [QuizQuestion]
+}

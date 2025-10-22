@@ -7,3 +7,19 @@
 //
 
 import Foundation
+
+import Foundation
+
+@Observable class TopicListViewModel {
+    var topics: [Topic] = []
+    
+    init() {
+        loadTopics()
+    }
+    
+    func loadTopics() {
+        self.topics = LanguageDataService.instance.topics
+        
+        // TODO: Load user progress
+    }
+}

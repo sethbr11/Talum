@@ -9,11 +9,13 @@
 import SwiftUI
 
 struct QuizView: View {
+    let quizOn: [QuizQuestion]
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Text("Quiz View (To be built)")
+            .navigationTitle("Quiz")
     }
 }
 
 #Preview {
-    QuizView()
+    QuizView(quizOn: LanguageDataService.instance.topics[0].quiz)
 }

@@ -9,15 +9,30 @@
 import SwiftUI
 
 struct TopicListView: View {
+    @State private var viewModel = TopicListViewModel()
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            VStack {
+                ForEach(viewModel.topics, id: \.id) { topic in
+                    NavigationLink {
+                        TopicDetailView(topic: topic)
+                    } label: {
+                        TopicView(
+                            name: topic.name,
+                            englishName: topic.englishName,
+                            description: topic.lessonDescription
+                        )
+                    }
+                }
+            }
+            .padding()
+            .navigationTitle("Talum")
         }
-        .padding()
     }
+}
+
+#Preview {
+    TopicListView()
 }
 
 #Preview {

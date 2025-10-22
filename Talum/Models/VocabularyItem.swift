@@ -7,3 +7,9 @@
 //
 
 import Foundation
+
+struct VocabularyItem: Identifiable {
+    var id = UUID()
+    let icelandic: String
+    let english: String
+}

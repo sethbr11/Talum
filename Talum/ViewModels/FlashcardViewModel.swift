@@ -7,3 +7,11 @@
 //
 
 import Foundation
+
+class FlashcardViewModel {
+    // MARK: - Model access
+    
+    // MARK: - User intents
+    func prevCard() {}
+    func nextCard() {}
+}

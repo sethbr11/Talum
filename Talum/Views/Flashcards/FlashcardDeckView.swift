@@ -9,11 +9,26 @@
 import SwiftUI
 
 struct FlashcardDeckView: View {
+    let practiceOn: [VocabularyItem]
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            FlashcardView(isFaceUp: true)
+            HStack {
+                Button(action: prevCard) {
+                    Text("Prev")
+                }
+                Button(action: nextCard) {
+                    Text("Next")
+                }
+            }
+        }
+        .padding()
     }
 }
 
+func prevCard() {}
+func nextCard() {}
+
 #Preview {
-    FlashcardDeckView()
+    FlashcardDeckView(practiceOn: LanguageDataService.instance.topics[0].vocabulary)
 }
