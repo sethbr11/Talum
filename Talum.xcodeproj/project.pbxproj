@@ -6,13 +6,8 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		F67F25A62EA9D41D0053D857 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F67F25A52EA9D41D0053D857 /* LaunchScreen.storyboard */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXFileReference section */
 		F6530E2D2E95D4510026DB30 /* Talum.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Talum.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		F67F25A52EA9D41D0053D857 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -50,7 +45,6 @@
 		F6530E242E95D4510026DB30 = {
 			isa = PBXGroup;
 			children = (
-				F67F25A52EA9D41D0053D857 /* LaunchScreen.storyboard */,
 				F6530E2F2E95D4510026DB30 /* Talum */,
 				F6530E2E2E95D4510026DB30 /* Products */,
 			);
@@ -128,7 +122,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F67F25A62EA9D41D0053D857 /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
