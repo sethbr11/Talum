@@ -6,10 +6,6 @@
 //  Loads hard-coded Icelandic data
 //
 
-/// AI USAGE:
-/// General outlines were created by the author, but ChatGPT was very helpful in filling content out:
-///      https://chatgpt.com/share/68f88d44-77e4-8008-b85d-c09c5566ad53
-
 import Foundation
 
 class LanguageDataService {

@@ -6,8 +6,6 @@
 //  Holds the main flashcard UI, next/prev buttons
 //
 
-/// AI USAGE: Initial help with @StateObject, everything to do with persistence (topic id), and NavigationButton directions. All other code was only assisted by inspiration
-
 import SwiftUI
 
 struct FlashcardDeckView: View {

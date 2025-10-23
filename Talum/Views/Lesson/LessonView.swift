@@ -6,8 +6,6 @@
 //  Displays the lesson text
 //
 
-/// AI USAGE: Long press to translate, swipe to go to next lesson page (TabView). Most everything else was done just with AI inspiration.
-
 import SwiftUI
 
 struct LessonView: View {

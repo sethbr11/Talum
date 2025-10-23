@@ -6,8 +6,6 @@
 //  Class: Loads all topics, manages overall progress
 //
 
-/// AI USAGE: Just for inspiration, but not for final code
-
 import Foundation
 
 class TopicListViewModel {

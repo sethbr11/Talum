@@ -5,8 +5,6 @@
 //  Created by Seth Brock on 10/22/25.
 //
 
-/// AI USAGE: Just for inspiration.
-
 import SwiftUI
 
 struct ProgressBar: View {

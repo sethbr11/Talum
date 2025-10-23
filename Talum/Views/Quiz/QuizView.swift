@@ -6,8 +6,6 @@
 //  Displays quiz questions and options
 //
 
-/// AI USAGE: a lot of help with the fill-in-the-blank view, with feedback on correct/incorrect answers, persistence, and button styling. Otherwise, just AI inspiration
-
 import SwiftUI
 
 struct QuizView: View {

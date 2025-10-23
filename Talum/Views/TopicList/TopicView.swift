@@ -5,8 +5,6 @@
 //  Created by Seth Brock on 10/21/25.
 //
 
-/// AI USAGE: Just the button styling.
-
 import SwiftUI
 
 struct TopicView: View {

@@ -6,8 +6,6 @@
 //  Struct: holds Icelandic word, English translation
 //
 
-/// AI USAGE: Used only as a guideline to get started, but not for any of the final code
-
 import Foundation
 
 struct VocabularyItem: Identifiable {

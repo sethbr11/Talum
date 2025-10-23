@@ -5,8 +5,6 @@
 //  Created by Seth Brock on 10/21/25.
 //
 
-/// AI USAGE: it did all the persistence, including binding vars and isShowingQuiz. Used AI to help with splitting buttons out to their separate structs and adding completed styling to each one, as well as figuring out NavigationLinks. Everything else was done without much assistance.
-
 import SwiftUI
 
 struct TopicDetailView: View {

@@ -6,8 +6,6 @@
 //  The main screen showing all topics
 //
 
-/// AI USAGE: None on this page. Maybe got some help with the ForEach implementation.
-
 import SwiftUI
 
 struct TopicListView: View {

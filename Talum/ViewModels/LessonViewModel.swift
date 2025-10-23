@@ -6,8 +6,6 @@
 //  Class: Manages the "read" status for a lesson
 //
 
-/// AI USAGE: All lines that involve persistence. Also used for inspiration, but not for final code
-
 import Foundation
 import Combine
 

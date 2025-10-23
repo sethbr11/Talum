@@ -6,8 +6,6 @@
 //  Class: Manages the flashcard deck for a topic, handles shuffling, card flipping logic, and completion status
 //
 
-/// AI USAGE: All lines that involve persistence. Also used for inspiration, but not for final code
-
 import Foundation
 import Combine
 

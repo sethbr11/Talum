@@ -6,8 +6,6 @@
 //  Class: Manages quiz logic, scoring, and high scores
 //
 
-/// AI USAGE: All lines that help with persisting user answers (selectedOptions, questionsAreAnswered, etc.). Also used for inspiration, but not for final code
-
 import Foundation
 import Combine
 

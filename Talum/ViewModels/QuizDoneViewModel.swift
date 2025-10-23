@@ -5,8 +5,6 @@
 //  Created by Seth Brock on 10/22/25.
 //
 
-/// AI USAGE: All lines that involve persistence. Also used for inspiration, but not for final code
-
 import Foundation
 import Combine
 

@@ -5,8 +5,6 @@
 //  Created by Seth Brock on 10/22/25.
 //
 
-/// AI USAGE: Some inspiration for layout and refactoring other files to get necessary information here. Definitely helped with navigation logic. All else was done largely unassisted.
-
 import SwiftUI
 
 struct QuizDoneView: View {

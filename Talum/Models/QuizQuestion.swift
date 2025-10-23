@@ -6,8 +6,6 @@
 //  Struct: holds quiz question, options, correct answer
 //
 
-/// AI USAGE: Used only as a guideline to get started, but not for any of the final code
-
 import Foundation
 
 struct QuizQuestion: Identifiable {
