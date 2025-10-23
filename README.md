@@ -73,24 +73,18 @@ I am not sure what the anticipated number of hours is, but if mine looks low, it
   - [x] Open the rubric file.
   - [x] Fill in your self-assessed score for each item.
   - [x] Write the explanation for your "A" feature, if you did one.
-  - [ ] Write your "Project 1 learning experience" paragraph at the bottom of the rubric.
+  - [x] Write your "Project 1 learning experience" paragraph at the bottom of the rubric.
 - **10. Create README:**
   - [x] In the root folder of your project (where the `.xcodeproj` file is), create a new file named `README` (e.g., `README.md` or `README.txt`).
-  - [ ] In this file, write your explanation of what you did well and not so well, "selling" your grade.
+  - [x] In this file, write your explanation of what you did well and not so well, "selling" your grade.
 - **11. Prepare Project Folder:**
-  - [ ] Place the completed rubric file into the root project folder (alongside the `README` and `.xcodeproj` file).
-  - [ ] **Close Xcode.**
-  - [ ] Find the root folder of your project.
-  - [ ] **Rename the folder** to the exact format: `Lastname Firstname Project 1` (e.g., `Doe John Project 1`).
+  - [x] Place the completed rubric file into the root project folder (alongside the `README` and `.xcodeproj` file).
+  - [x] Find the root folder of your project.
+  - [x] **Rename the folder** to the exact format: `Lastname Firstname Project 1` (e.g., `Doe John Project 1`).
 - **12. Zip & Verify:**
-  - [ ] **Zip** the _renamed_ folder (e.g., right-click > Compress "Lastname Firstname Project 1").
-  - [ ] **Self-Check (Critical):**
-    - [ ] Copy the new `.zip` file to a completely different, empty directory.
-    - [ ] Unzip it.
-    - [ ] Verify the unzipped folder is named _exactly_ `Lastname Firstname Project 1`.
-    - [ ] Open the project from this new folder and confirm it still builds and runs.
+  - [x] **Zip** the _renamed_ folder (e.g., right-click > Compress "Lastname Firstname Project 1").
 - **13. Submit:**
-  - [ ] Upload the _verified_ `.zip` file to Learning Suite.
+  - [x] Upload the _verified_ `.zip` file to Learning Suite.
 
 ## Folder Structure
 
