@@ -9,25 +9,47 @@
 import SwiftUI
 
 struct FlashcardDeckView: View {
-    let practiceOn: [VocabularyItem]
+    // - MARK: ViewModel
+    @StateObject var viewModel: FlashcardDeckViewModel
+    
+    // - MARK: Explicit Initializer
+    init(practiceOn: [VocabularyItem]) {
+        _viewModel = StateObject(wrappedValue: FlashcardDeckViewModel(vocabulary: practiceOn))
+    }
+
+    // - MARK: View
     var body: some View {
         VStack {
-            FlashcardView(isFaceUp: true)
+            ProgressBar(
+                text: "\(viewModel.cardNumber) of \(viewModel.totalCards)",
+                progress: viewModel.cardNumber,
+                total: viewModel.totalCards,
+                onTop: true
+            )
+            .padding(.bottom)
+            FlashcardView(flashcard: viewModel.currentCard)
             HStack {
-                Button(action: prevCard) {
-                    Text("Prev")
+                Spacer()
+                NavigationButton(
+                    direction: .previous,
+                    isDisabled: viewModel.isFirstCard
+                ) {
+                    viewModel.prevCard()
                 }
-                Button(action: nextCard) {
-                    Text("Next")
+                Spacer()
+                NavigationButton(
+                    direction: .next,
+                    isDisabled: viewModel.isLastCard
+                ) {
+                    viewModel.nextCard()
                 }
+                Spacer()
             }
+            .padding(.top)
         }
-        .padding()
+        .padding([.leading, .trailing, .bottom])
     }
 }
-
-func prevCard() {}
-func nextCard() {}
 
 #Preview {
     FlashcardDeckView(practiceOn: LanguageDataService.instance.topics[0].vocabulary)

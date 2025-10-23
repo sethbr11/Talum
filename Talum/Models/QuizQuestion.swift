@@ -8,15 +8,12 @@
 
 import Foundation
 
-import Foundation
-
 struct QuizQuestion: Identifiable {
     var id = UUID()
     let questionText: String
     let options: [String]? // If multiple choice
     let correctAnswer: String
     
-    // Calculated var attribute
     var questionType: QuestionType {
         return options == nil ? .fillInTheBlank : .multipleChoice
     }

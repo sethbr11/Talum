@@ -11,14 +11,14 @@
 import Foundation
 
 class LanguageDataService {
+    // - MARK: Properties
     static let instance = LanguageDataService()
-    
-    // Main array that holds all the app's content
     let topics: [Topic]
 
+    // - MARK: Initializer, declare all of the topics
     private init() {
         self.topics = [
-            // =========== TOPIC 1: GREETINGS ===========
+            // - MARK: Topic 1: Greetings
             Topic(
                 name: "Að Kynna Sig, Hluti Eitt",
                 englishName: "Introducing Yourself, Part One",
@@ -160,7 +160,7 @@ class LanguageDataService {
                     ),
                     QuizQuestion(
                         questionText: "What is the Icelandic for 'Yes'?",
-                        options: ["Já", "Nei", "Kannski", "Bless"],
+                        options: ["Nei", "Kannski", "Bless", "Já"],
                         correctAnswer: "Já"
                     ),
                     QuizQuestion(
@@ -170,7 +170,7 @@ class LanguageDataService {
                     ),
                     QuizQuestion(
                         questionText: "What does 'Sjáumst' mean?",
-                        options: ["See you later", "Thank you", "Nice to meet you", "Goodbye"],
+                        options: ["Thank you", "Nice to meet you", "See you later", "Goodbye"],
                         correctAnswer: "See you later"
                     ),
                     QuizQuestion(
@@ -180,7 +180,7 @@ class LanguageDataService {
                     ),
                     QuizQuestion(
                         questionText: "Which letter or letter combination sounds like 'th' in 'this'?",
-                        options: ["ð", "þ", "hv", "æ"],
+                        options: ["þ", "hv", "ð", "æ"],
                         correctAnswer: "ð"
                     ),
                     QuizQuestion(
@@ -210,13 +210,8 @@ class LanguageDataService {
                     ),
                     QuizQuestion(
                         questionText: "What is emphasized in Icelandic pronunciation?",
-                        options: ["The first syllable", "The last syllable", "Vowels only", "Middle syllable"],
+                        options: ["The last syllable", "Vowels only", "Middle syllable", "The first syllable"],
                         correctAnswer: "The first syllable"
-                    ),
-                    QuizQuestion(
-                        questionText: "Which word uses the 'þ' sound?",
-                        options: ["Þakka þér", "Halló", "Já", "Bless"],
-                        correctAnswer: "Þakka þér"
                     ),
                     QuizQuestion(
                         questionText: "Fill in: ____ daginn!",
@@ -226,7 +221,7 @@ class LanguageDataService {
                 ]
             ),
 
-            // =========== TOPIC 2: COMMON PHRASES ===========
+            // - MARK: Topic 2: Common Phrases
             Topic(
                 name: "Að Kynna Sig, Hluti Tvö",
                 englishName: "Introducing Yourself, Part Two",
@@ -482,7 +477,7 @@ class LanguageDataService {
                 ]
             ),
 
-            // =========== TOPIC 3: ICELANDIC STRUCTURE ===========
+            // - MARK: Topic 3: Icelandic Structure
             Topic(
                 name: "Íslensk Málskipan",
                 englishName: "Icelandic Language Structure",
@@ -718,7 +713,7 @@ class LanguageDataService {
                 ]
             ),
 
-            // =========== TOPIC 4: NUMBERS ===========
+            // - MARK: Topic 4: Numbers
             Topic(
                 name: "Tölur",
                 englishName: "Numbers",
@@ -996,7 +991,7 @@ class LanguageDataService {
                 ]
             ),
 
-            // =========== TOPIC 5: TIME ===========
+            // - MARK: Topic 5: Time
             Topic(
                 name: "Að Segja Tímann",
                 englishName: "Telling the Time",
@@ -1231,7 +1226,6 @@ class LanguageDataService {
                     )
                 ]
             )
-
         ]
     }
 }

@@ -9,28 +9,55 @@
 import SwiftUI
 
 struct FlashcardView: View {
-    var isFaceUp: Bool
+    // - MARK: Properties
+    let flashcard: VocabularyItem
+    @State private var isFaceUp: Bool = true
+
+    // - MARK: View
     var body: some View {
         ZStack {
             if isFaceUp {
-                RoundedRectangle(cornerRadius: 10).fill(.black)
+                RoundedRectangle(cornerRadius: 10)
+                    .foregroundStyle(Color(red: 204/255, green: 247/255, blue: 255/255))
                 RoundedRectangle(cornerRadius: 10).stroke()
-                Text("Front")
+                VStack{
+                    Text("Islenskú")
+                        .font(.title2)
+                        .bold()
+                        .padding()
+                    Spacer()
+                    Text(flashcard.icelandic)
+                        .font(.largeTitle)
+                    Spacer()
+                }
             }
             else {
                 RoundedRectangle(cornerRadius: 10)
-                Text("Back").foregroundStyle(.black)
+                    .foregroundStyle(Color(red: 255/255, green: 255/255, blue: 197/255))
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke()
+                VStack{
+                    Text("English")
+                        .font(.title2)
+                        .bold()
+                        .padding()
+                    Spacer()
+                    Text(flashcard.english)
+                        .font(.largeTitle)
+                    Spacer()
+                }
             }
         }
-        .foregroundStyle(.blue)
+        .foregroundStyle(.black)
+        .onTapGesture {
+            isFaceUp = !isFaceUp
+        }
     }
 }
 
 #Preview {
     HStack {
-        ForEach(0..<2) { index in
-            FlashcardView(isFaceUp: index > 0)
-        }
+        FlashcardView(flashcard: LanguageDataService.instance.topics[0].vocabulary[0])
     }
     .padding()
 }

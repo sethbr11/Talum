@@ -8,9 +8,12 @@
 import SwiftUI
 
 struct TopicView: View {
+    // - MARK: Properties
     let name: String
     let englishName: String
     let description: String
+    
+    // - MARK: View
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 12)

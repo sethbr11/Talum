@@ -8,16 +8,27 @@
 import SwiftUI
 
 struct TopicDetailView: View {
+    // - MARK: Properties
     let topic: Topic
+    @State private var isShowingQuiz = false
 
+    // - MARK: View
     var body: some View {
         VStack(spacing: 20) {
             Text(topic.englishName)
                 .font(.largeTitle)
                 .fontWeight(.bold)
-            LessonButton(name: topic.name, engName: topic.englishName, content: topic.lessonPages)
+            LessonButton(
+                name: topic.name,
+                engName: topic.englishName,
+                content: topic.lessonPages
+            )
             FlashcardsButton(words: topic.vocabulary)
-            QuizButton(questions: topic.quiz)
+            QuizButton(
+                questions: topic.quiz,
+                lessonName: topic.englishName,
+                isShowingQuiz: $isShowingQuiz
+            )
             Spacer()
         }
         .padding()
@@ -26,6 +37,7 @@ struct TopicDetailView: View {
     }
 }
 
+// - MARK: View-Specific Components
 struct LessonButton: View {
     let name: String
     let engName: String
@@ -64,10 +76,13 @@ struct FlashcardsButton: View {
 
 struct QuizButton: View {
     let questions: [QuizQuestion]
+    let lessonName: String
+    @Binding var isShowingQuiz: Bool
+    
     var body: some View {
-        NavigationLink {
-            QuizView(quizOn: questions)
-        } label: {
+        Button(action: {
+            isShowingQuiz = true
+        }) {
             Text("Take Quiz")
                 .font(.headline)
                 .frame(maxWidth: .infinity)
@@ -75,6 +90,13 @@ struct QuizButton: View {
                 .background(Color.orange)
                 .foregroundColor(.white)
                 .cornerRadius(10)
+        }
+        .navigationDestination(isPresented: $isShowingQuiz) {
+            QuizView(
+                questions: questions,
+                topicName: lessonName,
+                isShowingQuiz: $isShowingQuiz // Pass the binding down
+            )
         }
     }
 }

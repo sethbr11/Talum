@@ -10,13 +10,16 @@ import Foundation
 
 import Foundation
 
-@Observable class TopicListViewModel {
+class TopicListViewModel {
+    // - MARK: Properties
     var topics: [Topic] = []
-    
+
+    // - MARK: Initializer
     init() {
         loadTopics()
     }
-    
+
+    // - MARK: Methods
     func loadTopics() {
         self.topics = LanguageDataService.instance.topics
         

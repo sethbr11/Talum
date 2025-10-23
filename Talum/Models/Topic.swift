@@ -8,8 +8,6 @@
 
 import Foundation
 
-import Foundation
-
 struct Topic: Identifiable {
     var id = UUID()
     let name: String

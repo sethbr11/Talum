@@ -9,7 +9,10 @@
 import SwiftUI
 
 struct TopicListView: View {
+    // - MARK: ViewModel
     @State private var viewModel = TopicListViewModel()
+    
+    // - MARK: View
     var body: some View {
         NavigationStack {
             VStack {
@@ -28,11 +31,8 @@ struct TopicListView: View {
             .padding()
             .navigationTitle("Talum")
         }
+        .navigationBarBackButtonHidden(true)
     }
-}
-
-#Preview {
-    TopicListView()
 }
 
 #Preview {
