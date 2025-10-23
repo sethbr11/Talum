@@ -12,16 +12,18 @@ struct FlashcardView: View {
     // - MARK: Properties
     let flashcard: VocabularyItem
     @State private var isFaceUp: Bool = true
+    @State private var rotation: Double = 0
 
     // - MARK: View
     var body: some View {
         ZStack {
-            if isFaceUp {
+            // --- FRONT VIEW ---
+            ZStack {
                 RoundedRectangle(cornerRadius: 10)
                     .foregroundStyle(Color(red: 204/255, green: 247/255, blue: 255/255))
                 RoundedRectangle(cornerRadius: 10).stroke()
                 VStack{
-                    Text("Islenskú")
+                    Text("Íslenskú")
                         .font(.title2)
                         .bold()
                         .padding()
@@ -31,7 +33,10 @@ struct FlashcardView: View {
                     Spacer()
                 }
             }
-            else {
+            .opacity(isFaceUp ? 1 : 0) // Show only when face up
+            
+            // --- BACK VIEW ---
+            ZStack {
                 RoundedRectangle(cornerRadius: 10)
                     .foregroundStyle(Color(red: 255/255, green: 255/255, blue: 197/255))
                 RoundedRectangle(cornerRadius: 10)
@@ -47,10 +52,29 @@ struct FlashcardView: View {
                     Spacer()
                 }
             }
+            // Pre-rotate the back view so it's facing away
+            .rotation3DEffect(
+                .degrees(180),
+                axis: (x: 0.0, y: 1.0, z: 0.0)
+            )
+            .opacity(isFaceUp ? 0 : 1) // Show only when face down
         }
+        // Apply the main rotation to the whole card
+        .rotation3DEffect(
+            .degrees(rotation),
+            axis: (x: 0.0, y: 1.0, z: 0.0)
+        )
         .foregroundStyle(.black)
         .onTapGesture {
-            isFaceUp = !isFaceUp
+            // Animate the rotation
+            withAnimation(.easeInOut(duration: 0.5)) {
+                rotation += 180
+            }
+            
+            // Swap the content *halfway* through the animation
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                isFaceUp.toggle()
+            }
         }
     }
 }
