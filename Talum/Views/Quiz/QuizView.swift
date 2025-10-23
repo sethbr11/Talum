@@ -6,6 +6,8 @@
 //  Displays quiz questions and options
 //
 
+/// AI USAGE: a lot of help with the fill-in-the-blank view, with feedback on correct/incorrect answers, persistence, and button styling. Otherwise, just AI inspiration
+
 import SwiftUI
 
 struct QuizView: View {
@@ -16,10 +18,11 @@ struct QuizView: View {
     @Binding var isShowingQuiz: Bool
     
     // - MARK: Explicit Initializer
-    init(questions: [QuizQuestion], topicName: String, isShowingQuiz: Binding<Bool>) {
+    init(questions: [QuizQuestion], topicName: String, isShowingQuiz: Binding<Bool>, topicID: String) {
         _viewModel = StateObject(wrappedValue: QuizViewModel(
             questions: questions,
-            topicName: topicName
+            topicName: topicName,
+            topicID: topicID
         ))
         self._isShowingQuiz = isShowingQuiz
     }
@@ -55,7 +58,7 @@ struct QuizView: View {
                 Spacer()
                 NavigationButton(
                     direction: .next,
-                    isDisabled: !viewModel.currentIsAnswered // This is correct
+                    isDisabled: !viewModel.currentIsAnswered
                 ) {
                     if viewModel.isLastQuestion {
                         // Navigate to the QuizDoneView
@@ -74,7 +77,8 @@ struct QuizView: View {
                 title: viewModel.topicName,
                 score: viewModel.score,
                 total: viewModel.total,
-                isShowingQuiz: $isShowingQuiz
+                topicID: viewModel.topicID,
+                isShowingQuiz: $isShowingQuiz,
             )
         }
         .onChange(of: viewModel.currentIndex) { updateLocalGuess() }
@@ -92,7 +96,7 @@ struct QuizView: View {
                     HStack {
                         Text(option)
                             .font(.title2)
-                            .frame(maxWidth: .infinity, alignment: .leading) // Fixed alignment
+                            .frame(maxWidth: .infinity)
                         if let iconName = style.iconName {
                             Image(systemName: iconName)
                         }
@@ -197,6 +201,7 @@ struct QuizView: View {
     QuizView(
         questions: LanguageDataService.instance.topics[0].quiz,
         topicName: LanguageDataService.instance.topics[0].englishName,
-        isShowingQuiz: .constant(true) // 8. Update preview
+        isShowingQuiz: .constant(true),
+        topicID: "preview-id"
     )
 }

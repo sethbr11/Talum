@@ -6,11 +6,14 @@
 //  Class: Manages the "read" status for a lesson
 //
 
+/// AI USAGE: All lines that involve persistence. Also used for inspiration, but not for final code
+
 import Foundation
 import Combine
 
 class LessonViewModel : ObservableObject {
     // MARK: - Properties
+    private let topicID: String
     let lessonName: String
     let engLessonName: String
     let pages: [LessonPage]
@@ -18,7 +21,7 @@ class LessonViewModel : ObservableObject {
     // MARK: - State Properties
     @Published var currentPage = 0
     @Published var isTranslating = false
-    @Published var isCompleted = false
+    @Published var isCompleted: Bool
 
     // MARK: - Computed Properties
     var progress: Int {
@@ -39,24 +42,23 @@ class LessonViewModel : ObservableObject {
     }
     var completeButtonText: String {
         isTranslating ?
-            "Mark Lesson as Completed" :
-            "Merkja kennslustund sem lokið"
+            (isCompleted ? "Mark as Incomplete" : "Mark as Completed") :
+            (isCompleted ? "Merkja sem ólokið" : "Merkja sem lokið")
     }
 
     // - MARK: Initializer
-    init(lessonName: String, engLessonName: String, pages: [LessonPage]) {
+    init(lessonName: String, engLessonName: String, pages: [LessonPage], topicID: String) {
         self.lessonName = lessonName
         self.engLessonName = engLessonName
         self.pages = pages
+        self.topicID = topicID
+        self.isCompleted = PersistenceService.instance.getProgress(for: topicID).lessonCompleted
     }
 
     // - MARK: Methods
     func markAsCompleted() {
-        // ---
-        // TODO: Add persistence logic here
-        // e.g., persistenceService.markLessonAsCompleted(topicID)
-        // ---
-        print("Lesson marked as read!")
-        // self.isCompleted = true
+        isCompleted.toggle()
+        PersistenceService.instance.toggleLessonCompleted(for: topicID)
     }
 }
+

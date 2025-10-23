@@ -5,6 +5,8 @@
 //  Created by Seth Brock on 10/22/25.
 //
 
+/// AI USAGE: Help with enum and action property
+
 import SwiftUI
 
 enum NavDirection {

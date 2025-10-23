@@ -6,6 +6,8 @@
 //  Struct: holds topic name, lesson content, vocab list
 //
 
+/// AI USAGE: Used only as a guideline to get started, but not for any of the final code
+
 import Foundation
 
 struct Topic: Identifiable {

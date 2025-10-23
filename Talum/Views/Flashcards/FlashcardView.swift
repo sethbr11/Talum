@@ -6,6 +6,8 @@
 //  Represents a single flipping card, handles animation
 //
 
+/// AI USAGE: Animation help provided by AI. Everything else was done without AI.
+
 import SwiftUI
 
 struct FlashcardView: View {

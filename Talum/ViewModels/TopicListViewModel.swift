@@ -6,7 +6,7 @@
 //  Class: Loads all topics, manages overall progress
 //
 
-import Foundation
+/// AI USAGE: Just for inspiration, but not for final code
 
 import Foundation
 
@@ -16,13 +16,7 @@ class TopicListViewModel {
 
     // - MARK: Initializer
     init() {
-        loadTopics()
-    }
-
-    // - MARK: Methods
-    func loadTopics() {
+        // Load topics
         self.topics = LanguageDataService.instance.topics
-        
-        // TODO: Load user progress
     }
 }

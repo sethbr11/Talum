@@ -6,6 +6,8 @@
 //  Displays the lesson text
 //
 
+/// AI USAGE: Long press to translate, swipe to go to next lesson page (TabView). Most everything else was done just with AI inspiration.
+
 import SwiftUI
 
 struct LessonView: View {
@@ -13,11 +15,12 @@ struct LessonView: View {
     @StateObject var viewModel: LessonViewModel
 
     // - MARK: Explicit Initializer
-    init(lessonName: String, engLessonName: String, pages: [LessonPage]) {
+    init(topic: Topic) {
         _viewModel = StateObject(wrappedValue: LessonViewModel(
-            lessonName: lessonName,
-            engLessonName: engLessonName,
-            pages: pages
+            lessonName: topic.name,
+            engLessonName: topic.englishName,
+            pages: topic.lessonPages,
+            topicID: topic.id.uuidString
         ))
     }
 
@@ -53,7 +56,7 @@ struct LessonView: View {
                                         .font(.headline)
                                         .frame(maxWidth: .infinity)
                                         .padding()
-                                        .background(Color.blue)
+                                        .background(viewModel.isCompleted ? Color.red : Color.green)
                                         .foregroundStyle(.white)
                                         .cornerRadius(10)
                                 }
@@ -98,10 +101,7 @@ struct LessonView: View {
 #Preview {
     return NavigationStack {
         LessonView(
-            lessonName: LanguageDataService.instance.topics[0].name,
-            engLessonName: LanguageDataService.instance.topics[0].englishName,
-            pages: LanguageDataService.instance.topics[0].lessonPages
+            topic: LanguageDataService.instance.topics[0]
         )
     }
 }
-

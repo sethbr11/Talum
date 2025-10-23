@@ -5,28 +5,34 @@
 //  Created by Seth Brock on 10/21/25.
 //
 
+/// AI USAGE: it did all the persistence, including binding vars and isShowingQuiz. Used AI to help with splitting buttons out to their separate structs and adding completed styling to each one, as well as figuring out NavigationLinks. Everything else was done without much assistance.
+
 import SwiftUI
 
 struct TopicDetailView: View {
     // - MARK: Properties
     let topic: Topic
+    @StateObject private var persistence = PersistenceService.instance
     @State private var isShowingQuiz = false
 
     // - MARK: View
     var body: some View {
+        let progress = persistence.getProgress(for: topic.id.uuidString)
         VStack(spacing: 20) {
             Text(topic.englishName)
                 .font(.largeTitle)
                 .fontWeight(.bold)
             LessonButton(
-                name: topic.name,
-                engName: topic.englishName,
-                content: topic.lessonPages
+                topic: topic,
+                isCompleted: progress.lessonCompleted
             )
-            FlashcardsButton(words: topic.vocabulary)
+            FlashcardsButton(
+                topic: topic,
+                isCompleted: progress.flashcardsCompleted
+            )
             QuizButton(
-                questions: topic.quiz,
-                lessonName: topic.englishName,
+                topic: topic,
+                score: progress.quizScore,
                 isShowingQuiz: $isShowingQuiz
             )
             Spacer()
@@ -39,63 +45,81 @@ struct TopicDetailView: View {
 
 // - MARK: View-Specific Components
 struct LessonButton: View {
-    let name: String
-    let engName: String
-    let content: [LessonPage]
+    let topic: Topic
+    let isCompleted: Bool
     var body: some View {
         NavigationLink {
-            LessonView(lessonName: name, engLessonName: engName, pages: content)
+            LessonView(topic: topic)
         } label: {
-            Text("Start Lesson")
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color.blue)
-                .foregroundColor(.white)
-                .cornerRadius(10)
+            HStack {
+                Text("Start Lesson")
+                Spacer()
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(isCompleted ? .white : .clear)
+            }
+            .font(.headline)
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(isCompleted ? Color.green : Color.yellow)
+            .foregroundColor(.white)
+            .cornerRadius(10)
         }
     }
 }
 
 struct FlashcardsButton: View {
-    let words: [VocabularyItem]
+    let topic: Topic
+    let isCompleted: Bool
     var body: some View {
         NavigationLink {
-            FlashcardDeckView(practiceOn: words)
+            FlashcardDeckView(topic: topic)
         } label: {
-            Text("Study Flashcards")
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color.green)
-                .foregroundColor(.white)
-                .cornerRadius(10)
+            HStack {
+                Text("Study Flashcards")
+                Spacer()
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(isCompleted ? .white : .clear)
+            }
+            .font(.headline)
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(isCompleted ? Color.green : Color.blue) // 4. Change color
+            .foregroundColor(.white)
+            .cornerRadius(10)
         }
     }
 }
 
 struct QuizButton: View {
-    let questions: [QuizQuestion]
-    let lessonName: String
+    let topic: Topic
+    let score: Double?
     @Binding var isShowingQuiz: Bool
     
     var body: some View {
         Button(action: {
             isShowingQuiz = true
         }) {
-            Text("Take Quiz")
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color.orange)
-                .foregroundColor(.white)
-                .cornerRadius(10)
+            HStack {
+                Text("Take Quiz")
+                Spacer()
+                if let score = score {
+                    Text(String(format: "%.0f%%", score * 100))
+                        .bold()
+                }
+            }
+            .font(.headline)
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(score != nil ? Color.green : Color.orange)
+            .foregroundColor(.white)
+            .cornerRadius(10)
         }
         .navigationDestination(isPresented: $isShowingQuiz) {
             QuizView(
-                questions: questions,
-                topicName: lessonName,
-                isShowingQuiz: $isShowingQuiz // Pass the binding down
+                questions: topic.quiz,
+                topicName: topic.englishName,
+                isShowingQuiz: $isShowingQuiz,
+                topicID: topic.id.uuidString
             )
         }
     }

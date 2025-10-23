@@ -6,33 +6,43 @@
 //  Class: Manages the flashcard deck for a topic, handles shuffling, card flipping logic, and completion status
 //
 
+/// AI USAGE: All lines that involve persistence. Also used for inspiration, but not for final code
+
 import Foundation
 import Combine
 
-class FlashcardDeckViewModel : ObservableObject {
+class FlashcardDeckViewModel: ObservableObject {
     // - MARK: Properties
-    @Published var currentIndex: Int = 0
+    private let topicID: String
     let shuffledCards: [VocabularyItem]
-    let totalCards: Int
+    @Published var currentIndex: Int = 0
+    @Published var isCompleted: Bool = false
     
-    // - MARK: Calculated properties
+    // - MARK: Computed properties
+    var totalCards: Int {
+        shuffledCards.count
+    }
     var cardNumber: Int {
-        return currentIndex + 1
+        currentIndex + 1
+    }
+    var currentCard: VocabularyItem {
+        return shuffledCards[currentIndex]
     }
     var isFirstCard: Bool {
         return currentIndex == 0
     }
     var isLastCard: Bool {
-        return currentIndex == shuffledCards.count - 1
+        return currentIndex == totalCards - 1
     }
-    var currentCard: VocabularyItem {
-        return shuffledCards[currentIndex]
+    var completionButtonText: String {
+        isCompleted ? "Mark as Incomplete" : "Mark as Completed"
     }
     
     // - MARK: Initializer
-    init(vocabulary: [VocabularyItem]) {
+    init(vocabulary: [VocabularyItem], topicID: String) {
         self.shuffledCards = vocabulary.shuffled()
-        self.totalCards = vocabulary.count
+        self.topicID = topicID
+        self.isCompleted = PersistenceService.instance.getProgress(for: topicID).flashcardsCompleted
     }
     
     // - MARK: Methods
@@ -41,10 +51,13 @@ class FlashcardDeckViewModel : ObservableObject {
             currentIndex += 1
         }
     }
-    
     func prevCard() {
         if !isFirstCard {
             currentIndex -= 1
         }
+    }
+    func toggleCompletion() {
+        isCompleted.toggle()
+        PersistenceService.instance.toggleFlashcardsCompleted(for: topicID)
     }
 }

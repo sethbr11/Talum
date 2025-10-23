@@ -6,6 +6,8 @@
 //  Class: Manages quiz logic, scoring, and high scores
 //
 
+/// AI USAGE: All lines that help with persisting user answers (selectedOptions, questionsAreAnswered, etc.). Also used for inspiration, but not for final code
+
 import Foundation
 import Combine
 
@@ -14,6 +16,7 @@ class QuizViewModel : ObservableObject {
     let quizQuestions: [QuizQuestion]
     let total: Int
     let topicName: String
+    let topicID: String
     
     // - MARK: Stateful Properties
     @Published var currentIndex: Int = 0
@@ -45,10 +48,11 @@ class QuizViewModel : ObservableObject {
     }
     
     // - MARK: Initializer
-    init(questions: [QuizQuestion], topicName: String) {
+    init(questions: [QuizQuestion], topicName: String, topicID: String) {
         self.quizQuestions = questions
         self.total = questions.count
         self.topicName = topicName
+        self.topicID = topicID
         self.selectedOptions = [String?](repeating: nil, count: questions.count)
         self.questionsAreAnswered = [Bool](repeating: false, count: questions.count)
     }
@@ -64,24 +68,20 @@ class QuizViewModel : ObservableObject {
             incrementScore()
         }
     }
-    
     func guessIsCorrect(_ guess: String) -> Bool {
         let formattedGuess = guess.trimmingCharacters(in: .whitespacesAndNewlines)
         let formattedAnswer = quizQuestions[currentIndex].correctAnswer.trimmingCharacters(in: .whitespacesAndNewlines)
         
         return formattedGuess.caseInsensitiveCompare(formattedAnswer) == .orderedSame
     }
-    
     func incrementScore() {
         score += 1
     }
-    
     func nextQuestion() {
         if !isLastQuestion {
             currentIndex += 1
         }
     }
-    
     func prevQuestion() {
         if !isFirstQuestion {
             currentIndex -= 1

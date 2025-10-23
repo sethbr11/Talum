@@ -6,6 +6,8 @@
 //  Holds the main flashcard UI, next/prev buttons
 //
 
+/// AI USAGE: Initial help with @StateObject, everything to do with persistence (topic id), and NavigationButton directions. All other code was only assisted by inspiration
+
 import SwiftUI
 
 struct FlashcardDeckView: View {
@@ -13,8 +15,11 @@ struct FlashcardDeckView: View {
     @StateObject var viewModel: FlashcardDeckViewModel
     
     // - MARK: Explicit Initializer
-    init(practiceOn: [VocabularyItem]) {
-        _viewModel = StateObject(wrappedValue: FlashcardDeckViewModel(vocabulary: practiceOn))
+    init(topic: Topic) {
+        _viewModel = StateObject(wrappedValue: FlashcardDeckViewModel(
+            vocabulary: topic.vocabulary,
+            topicID: topic.id.uuidString
+        ))
     }
 
     // - MARK: View
@@ -46,11 +51,25 @@ struct FlashcardDeckView: View {
                 Spacer()
             }
             .padding(.top)
+            
+            Button(action: {
+                viewModel.toggleCompletion()
+            }) {
+                Text(viewModel.completionButtonText)
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(viewModel.isCompleted ? Color.red : Color.green)
+                    .foregroundStyle(.white)
+                    .cornerRadius(10)
+            }
+            .padding(.top)
         }
         .padding([.leading, .trailing, .bottom])
+        .navigationTitle("Flashcards")
     }
 }
 
 #Preview {
-    FlashcardDeckView(practiceOn: LanguageDataService.instance.topics[0].vocabulary)
+    FlashcardDeckView(topic: LanguageDataService.instance.topics[0])
 }
