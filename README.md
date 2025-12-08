@@ -53,6 +53,5 @@ Talum is in reference to the Icelandic word "tölum" and roughly denotes the sen
  |   ┣ 📜 LanguageDataService.swift
  |   ┗ 📜 PersistenceService.swift
  |
- ┣ 📜 README.md
- ┗ 📜 Project 1 Rubric...xlsx
+ ┗ 📜 README.md
 ```
